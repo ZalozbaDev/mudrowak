@@ -541,6 +541,20 @@ case $MODEL in
 			GIT_LFS_SKIP_SMUDGE=1 git clone https://huggingface.co/openai/whisper-large-v3-turbo      /cache/openai_whisper_large_v3_turbo
 		fi
 
+		# possibly missing files
+		if [ ! -e /cache/Korla_whisper-large-turbo-v3-dsb-v1/vocab.json ]; then
+			cp /cache/openai_whisper_large_v3_turbo/vocab.json        /cache/Korla_whisper-large-turbo-v3-dsb-v1/
+		fi
+		if [ ! -e /cache/Korla_whisper-large-turbo-v3-dsb-v1/added_tokens.json ]; then
+			cp /cache/openai_whisper_large_v3_turbo/added_tokens.json /cache/Korla_whisper-large-turbo-v3-dsb-v1/
+		fi
+#		if [ ! -e /cache/Korla_whisper-large-turbo-v3-dsb-v1/generation_config.json ]; then
+#			cp /cache/openai_whisper_large_v3_turbo/generation_config.json        /cache/Korla_whisper-large-turbo-v3-dsb-v1/
+#		fi
+#		if [ ! -e /cache/Korla_whisper-large-turbo-v3-dsb-v1/preprocessor_config.json ]; then
+#			cp /cache/openai_whisper_large_v3_turbo/preprocessor_config.json        /cache/Korla_whisper-large-turbo-v3-dsb-v1/
+#		fi
+		
 		mkdir -p /output/Korla/whisper-large-turbo-v3-dsb-v1
 		cd $WHISPER_V1_7_2
 		python3 ./models/convert-h5-to-ggml.py /cache/Korla_whisper-large-turbo-v3-dsb-v1/ /cache/openai_whisper/ /output/Korla/whisper-large-turbo-v3-dsb-v1/

@@ -15,7 +15,7 @@ replace MODEL variable with "USERNAME/MODELNAME"
 
 docker build --progress=plain -t convert_to_onnx .
 mkdir ~/cache
-mkdir ~/onnx_models/
-docker run -e MODEL="Korla/Wav2Vec2BertForCTC-hsb-0" --mount type=bind,source=$HOME/cache,target=/cache/ --mount type=bind,source=$HOME/onnx_models,target=/output/ -it convert_to_onnx /convert.sh 
+mkdir ~/wav2vec2_models/
+docker run -e MODEL="Korla/Wav2Vec2BertForCTC-hsb-0" --mount type=bind,source=$HOME/cache,target=/cache/ --mount type=bind,source=$HOME/wav2vec2_models,target=/output/ -it convert_to_onnx /convert.sh 
 
 ```

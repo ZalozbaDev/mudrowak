@@ -1,5 +1,5 @@
-transformers
-torch
+transformers==5.7.0
+torch==2.11.0
 librosa
 onnxscript
 openvino

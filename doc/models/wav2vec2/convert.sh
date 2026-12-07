@@ -31,9 +31,15 @@ case $MODEL in
 		# git checkout 585ce204aaf6471087cf981677f0d6e35cce8f17
 		popd
 		
-		mkdir -p /output/Korla_Wav2Vec2BertForCTC-hsb-0
-		python3 ./convert-to-onnx.py     /cache/Korla_Wav2Vec2BertForCTC-hsb-0/ /output/Korla_Wav2Vec2BertForCTC-hsb-0/wav2vec2.onnx 
-		python3 ./convert-to-openvino.py /output/Korla_Wav2Vec2BertForCTC-hsb-0/wav2vec2.onnx /output/Korla_Wav2Vec2BertForCTC-hsb-0/openvino/ov_fp16/model.xml
+		# copy unprocessed version to output for usage by forcealign scripts
+		mkdir -p /output/Korla/Wav2Vec2BertForCTC-hsb-0/
+		cp /cache/Korla_Wav2Vec2BertForCTC-hsb-0/*.json        /output/Korla/Wav2Vec2BertForCTC-hsb-0/
+		cp /cache/Korla_Wav2Vec2BertForCTC-hsb-0/*.safetensors /output/Korla/Wav2Vec2BertForCTC-hsb-0/
+		cp /cache/Korla_Wav2Vec2BertForCTC-hsb-0/*.md          /output/Korla/Wav2Vec2BertForCTC-hsb-0/
+
+		mkdir -p /output/Korla/Wav2Vec2BertForCTC-hsb-0/onnx/
+		python3 ./convert-to-onnx.py     /cache/Korla_Wav2Vec2BertForCTC-hsb-0/                    /output/Korla/Wav2Vec2BertForCTC-hsb-0/onnx/wav2vec2.onnx 
+		python3 ./convert-to-openvino.py /output/Korla/Wav2Vec2BertForCTC-hsb-0/onnx/wav2vec2.onnx /output/Korla/Wav2Vec2BertForCTC-hsb-0/openvino/ov_fp16/model.xml
 		
 		;;
 		

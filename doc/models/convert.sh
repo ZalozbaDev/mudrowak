@@ -560,6 +560,12 @@ case $MODEL in
 		python3 ./models/convert-h5-to-ggml.py /cache/Korla_whisper-large-turbo-v3-dsb-v1/ /cache/openai_whisper/ /output/Korla/whisper-large-turbo-v3-dsb-v1/
 		;;
 	
+	Systran/faster-whisper-large-v2)
+		if [ ! -e /output/Systran/faster-whisper-large-v2 ]; then
+			git clone https://huggingface.co/Systran/faster-whisper-large-v2 /output/Systran/faster-whisper-large-v2
+		fi
+		;;
+
 	*)
 		echo "Model $MODEL unknown!"
 		;;

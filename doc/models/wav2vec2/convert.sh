@@ -10,6 +10,13 @@ case $MODEL in
 		pushd /cache/Korla_Wav2Vec2BertForCTC-hsb-2024
 		git checkout f24ed5bdee8bee672db9f9cc758a03e1482b2450
 		popd
+
+		# copy to output folder
+		mkdir -p /output/Korla/Wav2Vec2BertForCTC-hsb-2024/
+		cp /cache/Korla_Wav2Vec2BertForCTC-hsb-2024/*.json        /output/Korla/Wav2Vec2BertForCTC-hsb-2024/
+		cp /cache/Korla_Wav2Vec2BertForCTC-hsb-2024/*.safetensors /output/Korla/Wav2Vec2BertForCTC-hsb-2024/
+		cp /cache/Korla_Wav2Vec2BertForCTC-hsb-2024/*.md          /output/Korla/Wav2Vec2BertForCTC-hsb-2024/
+
 		;;
 		
 	Korla/Wav2Vec2BertForCTC-hsb-2025)
@@ -20,6 +27,13 @@ case $MODEL in
 		pushd /cache/Korla_Wav2Vec2BertForCTC-hsb-2025
 		git checkout 585ce204aaf6471087cf981677f0d6e35cce8f17
 		popd
+
+		# copy to output folder
+		mkdir -p /output/Korla/Wav2Vec2BertForCTC-hsb-2025/
+		cp /cache/Korla_Wav2Vec2BertForCTC-hsb-2025/*.json        /output/Korla/Wav2Vec2BertForCTC-hsb-2025/
+		cp /cache/Korla_Wav2Vec2BertForCTC-hsb-2025/*.safetensors /output/Korla/Wav2Vec2BertForCTC-hsb-2025/
+		cp /cache/Korla_Wav2Vec2BertForCTC-hsb-2025/*.md          /output/Korla/Wav2Vec2BertForCTC-hsb-2025/
+		
 		;;
 		
 	Korla/Wav2Vec2BertForCTC-hsb-0)

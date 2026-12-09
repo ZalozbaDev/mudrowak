@@ -17,6 +17,8 @@ case $MODEL in
 		cp /cache/Korla_Wav2Vec2BertForCTC-hsb-2024/*.safetensors /output/Korla/Wav2Vec2BertForCTC-hsb-2024/
 		cp /cache/Korla_Wav2Vec2BertForCTC-hsb-2024/*.md          /output/Korla/Wav2Vec2BertForCTC-hsb-2024/
 
+		ls -l /output/Korla/Wav2Vec2BertForCTC-hsb-2024/
+
 		;;
 		
 	Korla/Wav2Vec2BertForCTC-hsb-2025)
@@ -34,6 +36,8 @@ case $MODEL in
 		cp /cache/Korla_Wav2Vec2BertForCTC-hsb-2025/*.safetensors /output/Korla/Wav2Vec2BertForCTC-hsb-2025/
 		cp /cache/Korla_Wav2Vec2BertForCTC-hsb-2025/*.md          /output/Korla/Wav2Vec2BertForCTC-hsb-2025/
 		
+		ls -l /output/Korla/Wav2Vec2BertForCTC-hsb-2025/
+
 		;;
 		
 	Korla/Wav2Vec2BertForCTC-hsb-0)
@@ -55,6 +59,8 @@ case $MODEL in
 		python3 ./convert-to-onnx.py     /cache/Korla_Wav2Vec2BertForCTC-hsb-0/                    /output/Korla/Wav2Vec2BertForCTC-hsb-0/onnx/wav2vec2.onnx 
 		python3 ./convert-to-openvino.py /output/Korla/Wav2Vec2BertForCTC-hsb-0/onnx/wav2vec2.onnx /output/Korla/Wav2Vec2BertForCTC-hsb-0/openvino/ov_fp16/model.xml
 		
+		ls -l /output/Korla/Wav2Vec2BertForCTC-hsb-0/
+
 		;;
 		
 	*)
